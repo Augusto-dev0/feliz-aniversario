@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+  <meta name="theme-color" content="#1a0812">
+  <title>Feliz Aniversário Amor 🌸</title>
+
+  <!-- ✅ MELHORIA 1: Meta tags Open Graph para prévia no WhatsApp/Instagram -->
+  <meta property="og:title" content="Feliz Aniversário, Meu Amor 🌸">
+  <meta property="og:description" content="Uma mensagem especial esperando por você 💕">
+  <meta property="og:image" content="imagens/foto-final.webp">
+  <meta property="og:image:width" content="800">
+  <meta property="og:image:height" content="600">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="pt_BR">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Feliz Aniversário, Meu Amor 🌸">
+  <meta name="twitter:description" content="Uma mensagem especial esperando por você 💕">
+  <meta name="twitter:image" content="imagens/foto-final.webp">
+
+  <link rel="shortcut icon" href="imagens/imagem.ico" type="image/x-icon">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <canvas id="particles-canvas"></canvas>
+  <canvas id="fireworks-canvas"></canvas>
+
+  <!-- 🎵 rosa pulsando = tocando | 🔇 apagado = pausado -->
+  <button class="music-btn" id="music-btn" onclick="toggleMusic()" title="Tocar / pausar música"></button>
+
+  <!-- ══════════════════════════
+       SPLASH
+  ══════════════════════════ -->
+  <div id="splash">
+    <div class="splash-orbit">
+      <div class="splash-ring"></div>
+      <div class="splash-ring splash-ring--2"></div>
+      <div class="splash-core">💌</div>
+      <span class="orbit-petal op-1">🌸</span>
+      <span class="orbit-petal op-2">✨</span>
+      <span class="orbit-petal op-3">🌸</span>
+      <span class="orbit-petal op-4">💕</span>
+    </div>
+    <p class="splash-eyebrow">uma mensagem especial</p>
+    <h1 class="splash-title">Tem algo aqui<br>esperando por você</h1>
+    <p class="splash-sub">toque para abrir</p>
+    <button class="btn-open" onclick="openSite()">Abrir &nbsp;🌸</button>
+  </div>
+
+
+  <!-- ══════════════════════════
+       CONTEÚDO PRINCIPAL
+  ══════════════════════════ -->
+  <div id="main-content">
+
+    <!-- ══ HERO ══ -->
+    <section class="hero" id="hero-parallax">
+      <div class="hero-bg-layer" aria-hidden="true">
+        <span class="bg-petal bp-1">🌸</span>
+        <span class="bg-petal bp-2">🌸</span>
+        <span class="bg-petal bp-3">✨</span>
+        <span class="bg-petal bp-4">💕</span>
+        <span class="bg-petal bp-5">🌸</span>
+      </div>
+
+      <div class="hero-polaroid reveal-up">
+        <div class="hero-photo">
+          <!-- ✅ MELHORIA 1: WebP com fallback JPEG -->
+          <picture>
+            <source srcset="imagens/foto-final.webp" type="image/webp">
+            <img src="imagens/foto-final.jpeg" alt="Ana Clara" loading="eager">
+          </picture>
+        </div>
+        <p class="hero-polaroid-caption">Meu amor 💕</p>
+      </div>
+
+      <div class="hero-text-block reveal-up" style="--delay:0.18s">
+        <p class="hero-tag">✦ &nbsp; feliz aniversário &nbsp; ✦</p>
+        <h1 class="hero-name">Meu amor!</h1>
+        <p class="hero-subtitle">
+          Hoje o mundo celebra o seu nascimento —<br>
+          e eu celebro você todos os dias.
+        </p>
+      </div>
+
+      <div class="sticky-note reveal-up" style="--delay:0.32s">
+        <span class="sticky-tape"></span>
+        <p>Espero que isso te faça sorrir como você me faz todos os dias! 🌸</p>
+      </div>
+
+      <div class="hero-hearts reveal-up" style="--delay:0.45s">💕 🌸 💕</div>
+      <p class="scroll-hint"><strong>↓ &nbsp; role para baixo &nbsp; ↓</strong></p>
+    </section>
+
+    <div class="divider"></div>
+    <div class="divider-label">✦ ✦ ✦</div>
+    <div class="divider"></div>
+
+
+    <!-- ══ GALERIA COM LIGHTBOX ══ -->
+    <!-- ✅ MELHORIA 4: Carrossel/Lightbox adicionado -->
+    <section class="photo-section">
+      <p class="section-eyebrow reveal-fade" style="text-align:center">✦ &nbsp; você &nbsp; ✦</p>
+
+      <div class="photos-grid">
+        <div class="photo-card paper-pin reveal-left" style="--rot:-2.5deg; --delay:0s" onclick="openLightbox(0)">
+          <picture>
+            <source srcset="imagens/foto-1.webp" type="image/webp">
+            <img src="imagens/foto-1.jpeg" alt="Ana Clara" loading="lazy">
+          </picture>
+          <span class="photo-zoom-hint">🔍</span>
+        </div>
+        <div class="photo-card paper-pin reveal-up" style="--rot:1.8deg; --delay:0.1s" onclick="openLightbox(1)">
+          <picture>
+            <source srcset="imagens/foto-2.webp" type="image/webp">
+            <img src="imagens/foto-2.jpeg" alt="Ana Clara" loading="lazy">
+          </picture>
+          <span class="photo-zoom-hint">🔍</span>
+        </div>
+        <div class="photo-card paper-pin reveal-up" style="--rot:-1.2deg; --delay:0.2s" onclick="openLightbox(2)">
+          <picture>
+            <source srcset="imagens/foto-3.webp" type="image/webp">
+            <img src="imagens/foto-3.jpeg" alt="Ana Clara" loading="lazy">
+          </picture>
+          <span class="photo-zoom-hint">🔍</span>
+        </div>
+        <div class="photo-card paper-pin reveal-right" style="--rot:2.2deg; --delay:0.3s" onclick="openLightbox(3)">
+          <picture>
+            <source srcset="imagens/foto-4.webp" type="image/webp">
+            <img src="imagens/foto-4.jpeg" alt="Ana Clara" loading="lazy">
+          </picture>
+          <span class="photo-zoom-hint">🔍</span>
+        </div>
+      </div>
+
+      <p class="photo-caption reveal-fade" style="--delay:0.4s">A mais linda que eu conheço 💕</p>
+    </section>
+
+    <!-- Lightbox -->
+    <div id="lightbox" onclick="closeLightbox()">
+      <button class="lb-close" onclick="closeLightbox()">✕</button>
+      <button class="lb-prev" onclick="event.stopPropagation(); lbNav(-1)">‹</button>
+      <button class="lb-next" onclick="event.stopPropagation(); lbNav(1)">›</button>
+      <div class="lb-img-wrap" onclick="event.stopPropagation()">
+        <picture id="lb-picture">
+          <source id="lb-webp" type="image/webp">
+          <img id="lb-img" src="" alt="Ana Clara">
+        </picture>
+        <p class="lb-caption">Ana Clara 💕</p>
+      </div>
+    </div>
+
+    <div class="divider"></div>
+    <div class="divider-label">✦ ✦ ✦</div>
+    <div class="divider"></div>
+
+
+    <!-- ══ CARTA ══ -->
+    <section class="letter-outer">
+      <p class="section-eyebrow reveal-fade" style="text-align:center; margin-bottom:1.5rem">
+        ✦ &nbsp; uma carta para você &nbsp; ✦
+      </p>
+
+      <div class="letter-card reveal-up">
+        <div class="letter-icon">💌</div>
+        <h2 class="letter-heading">Para o meu amor :</h2>
+
+        <div class="letter-para visible" id="para-1">
+          Hoje, no dia em que você veio ao mundo, quero que saiba o quanto a sua existência
+          transforma tudo ao redor. E eu não poderia deixar passar sem te dizer o quanto você significa pra mim.
+        </div>
+        <div class="letter-para" id="para-2">
+          Você tem um jeito único de fazer tudo parecer mais leve. O seu sorriso, a sua presença, o seu cuidado que você tem comigo. Eu percebo isso todos os dias, e todo dia fico mais feliz por ter você em minha vida.
+        </div>
+        <div class="letter-para" id="para-3">
+          Estar ao seu lado me fez perceber o quanto você é incrível. Não só pelo que faz por mim,
+          mas por quem você é! Na sua leveza, no seu sorriso, no seu cuidado com tudo e com todos que você ama.
+        </div>
+        <div class="letter-para" id="para-4">
+          Que esse aniversário seja lindo como você. Que cada momento de hoje te faça sentir
+          especial, porque é isso que você é para mim: especial, única, maravilhosa e muito especial em minha vida.
+        </div>
+        <div class="letter-para" id="para-5">
+          <p class="letter-signature">
+            Feliz aniversário, meu amor 💕<br>
+            Te amo demais, hoje e sempre! 💕
+          </p>
+          <div class="letter-photo-wrap">
+            <picture>
+              <source srcset="imagens/foto-carta.webp" type="image/webp">
+              <img src="imagens/foto-carta.jpeg" alt="Ana Clara" class="letter-photo" loading="lazy">
+            </picture>
+          </div>
+        </div>
+
+        <button class="btn-continue" id="btn-continue" onclick="nextParagraph()">
+          continuar lendo… ↓
+        </button>
+      </div>
+    </section>
+
+    <div class="divider"></div>
+    <div class="divider-label">✦ ✦ ✦</div>
+    <div class="divider"></div>
+
+
+    <!-- ══ 6 COISAS QUE EU AMO EM VOCÊ ══ -->
+    <section class="love-outer">
+      <p class="section-eyebrow reveal-fade" style="text-align:center">✦ &nbsp; o que eu amo em você &nbsp; ✦</p>
+      <h2 class="love-title reveal-up">6 coisas que eu<br>amo em você</h2>
+      <p class="love-subtitle reveal-fade" style="--delay:0.1s">toque em cada uma para revelar</p>
+
+      <div class="love-list" id="love-list">
+
+        <div class="love-item" data-index="0" onclick="revealLove(this)">
+          <div class="love-front">
+            <span class="love-number">01</span>
+            <span class="love-tap">toque ✦</span>
+          </div>
+          <div class="love-back">
+            <span class="love-emoji">😊</span>
+            <p class="love-text">O seu <strong>sorriso</strong></p>
+            <p class="love-desc">Que ilumina qualquer ambiente e me faz bem só de ver.</p>
+          </div>
+        </div>
+
+        <div class="love-item" data-index="1" onclick="revealLove(this)">
+          <div class="love-front">
+            <span class="love-number">02</span>
+            <span class="love-tap">toque ✦</span>
+          </div>
+          <div class="love-back">
+            <span class="love-emoji">🤍</span>
+            <p class="love-text">O jeito que você<br><strong>cuida de mim</strong></p>
+            <p class="love-desc">Com atenção, carinho e cuidado que só você sabe ter.</p>
+          </div>
+        </div>
+
+        <div class="love-item" data-index="2" onclick="revealLove(this)">
+          <div class="love-front">
+            <span class="love-number">03</span>
+            <span class="love-tap">toque ✦</span>
+          </div>
+          <div class="love-back">
+            <span class="love-emoji">🦁</span>
+            <p class="love-text">A sua <strong>coragem</strong></p>
+            <p class="love-desc">Você enfrenta tudo com uma força que me inspira todo dia.</p>
+          </div>
+        </div>
+
+        <div class="love-item" data-index="3" onclick="revealLove(this)">
+          <div class="love-front">
+            <span class="love-number">04</span>
+            <span class="love-tap">toque ✦</span>
+          </div>
+          <div class="love-back">
+            <span class="love-emoji">✨</span>
+            <p class="love-text">O seu <strong>cabelo</strong></p>
+            <p class="love-desc">Que combina perfeitamente com tudo que você é.</p>
+          </div>
+        </div>
+
+        <div class="love-item" data-index="4" onclick="revealLove(this)">
+          <div class="love-front">
+            <span class="love-number">05</span>
+            <span class="love-tap">toque ✦</span>
+          </div>
+          <div class="love-back">
+            <span class="love-emoji">🫂</span>
+            <p class="love-text">O seu <strong>abraço</strong></p>
+            <p class="love-desc">O lugar onde eu mais me sinto em casa no mundo inteiro.</p>
+          </div>
+        </div>
+
+        <div class="love-item" data-index="5" onclick="revealLove(this)">
+          <div class="love-front">
+            <span class="love-number">06</span>
+            <span class="love-tap">toque ✦</span>
+          </div>
+          <div class="love-back">
+            <span class="love-emoji">💕</span>
+            <p class="love-text">O quanto você<br><strong>me deixa feliz</strong></p>
+            <p class="love-desc">Só você sabe fazer isso com tão pouco esforço.</p>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="love-final" id="love-final">
+        <p class="love-final-text">e tem muito mais onde isso veio… 🌸</p>
+        <p class="love-final-sig">Aproveita seu dia, meu amor 💕</p>
+      </div>
+
+    </section>
+
+    <div class="divider"></div>
+    <div class="divider-label">✦ ✦ ✦</div>
+    <div class="divider"></div>
+
+
+    <!-- ══ BOLO ══ -->
+    <section class="cake-outer">
+      <h2 class="cake-title reveal-up">Faça um pedido</h2>
+      <p class="cake-sub reveal-fade" style="--delay:0.1s">sopre as velinhas tocando no bolo</p>
+
+      <div class="cake-container reveal-up" style="--delay:0.15s" onclick="blowCandles()">
+        <svg class="cake-svg" viewBox="0 0 200 190" xmlns="http://www.w3.org/2000/svg">
+          <ellipse cx="100" cy="178" rx="72" ry="8" fill="rgba(236,72,153,0.15)"/>
+          <rect x="18" y="112" width="164" height="58" rx="12" fill="#2d0a1a"/>
+          <rect x="18" y="112" width="164" height="20" rx="12" fill="#3d1025"/>
+          <circle cx="52"  cy="130" r="5" fill="rgba(251,191,36,0.55)"/>
+          <circle cx="100" cy="135" r="5" fill="rgba(236,72,153,0.55)"/>
+          <circle cx="148" cy="130" r="5" fill="rgba(251,191,36,0.55)"/>
+          <rect x="18" y="130" width="164" height="2" fill="rgba(251,191,36,0.3)" rx="1"/>
+          <rect x="28" y="78" width="144" height="40" rx="10" fill="#220814"/>
+          <rect x="28" y="78" width="144" height="18" rx="10" fill="#2e0d1c"/>
+          <rect x="28" y="94" width="144" height="2" fill="rgba(253,186,198,0.3)" rx="1"/>
+          <rect x="28" y="44" width="144" height="40" rx="10" fill="#280a18"/>
+          <ellipse cx="100" cy="44" rx="72" ry="13" fill="#3a1028"/>
+          <circle cx="44"  cy="44" r="4" fill="rgba(253,186,198,0.6)"/>
+          <circle cx="72"  cy="40" r="3" fill="rgba(251,191,36,0.6)"/>
+          <circle cx="100" cy="38" r="4" fill="rgba(253,186,198,0.6)"/>
+          <circle cx="128" cy="40" r="3" fill="rgba(251,191,36,0.6)"/>
+          <circle cx="156" cy="44" r="4" fill="rgba(253,186,198,0.6)"/>
+          <rect x="66" y="28" width="9" height="22" rx="4.5" fill="#ec4899"/>
+          <ellipse class="candle-flame" id="flame-1" cx="70.5" cy="25" rx="5"   ry="7"   fill="#fbbf24" opacity="0.95"/>
+          <rect x="95" y="22" width="9" height="26" rx="4.5" fill="#f9a8d4"/>
+          <ellipse class="candle-flame" id="flame-2" cx="99.5" cy="19" rx="5.5" ry="7.5" fill="#fbbf24" opacity="0.95"/>
+          <rect x="124" y="28" width="9" height="22" rx="4.5" fill="#d4a843"/>
+          <ellipse class="candle-flame" id="flame-3" cx="128.5" cy="25" rx="5"  ry="7"   fill="#fbbf24" opacity="0.95"/>
+        </svg>
+      </div>
+
+      <p class="cake-hint" id="cake-hint">🕯️ toque no bolo para soprar</p>
+      <div class="birthday-wish" id="birthday-wish">
+        🎂 Feliz aniversário, Amor! 🎂<br>
+        <span class="birthday-wish-muted">Que todos os seus pedidos se realizem 💕</span>
+      </div>
+    </section>
+
+    <div class="divider"></div>
+    <div class="divider-label">✦ ✦ ✦</div>
+    <div class="divider"></div>
+
+
+    <!-- ══ RODAPÉ ══ -->
+    <footer class="site-footer reveal-up">
+      <span class="footer-petal">🌸</span>
+      <p class="footer-made">Feito com muito amor por</p>
+      <p class="footer-name">Luiz Augusto</p>
+      <p class="footer-year">© 2026</p>
+    </footer>
+
+  </div><!-- /main-content -->
+
+  <audio id="bg-music" loop>
+    <source src="musica/musica.mp3" type="audio/mpeg">
+  </audio>
+  <script src="main.js"></script>
+</body>
+</html>
